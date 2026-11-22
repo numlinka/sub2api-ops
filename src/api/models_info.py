@@ -12,10 +12,14 @@ from typeins import SupportedLevels as SL
 K = 1024
 
 
-MODEL_INFO_LIST = [
+LLM_INFO_LIST = [
+    # ================================= ===== ==================================
+    #                                   China
+    # ================================= ===== ==================================
+
     # ================================ DeepSeek ================================
     ModelInfo(
-        "deepseek-v4-flash", "DeepSeek V4 Flash",                               # ! Remove from sale
+        "deepseek-v4-flash", "DeepSeek V4 Flash",                               # ! Deprecated
         1024*K, 384*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
@@ -44,6 +48,22 @@ MODEL_INFO_LIST = [
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
     ),
+    # ================================= Doubao =================================
+    ModelInfo(
+        "doubao-seed-2.0-mini", "Doubao Seed 2.0 Mini",
+        256*K, 128*K,
+        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT]
+    ),
+    ModelInfo(
+        "doubao-seed-2.1-lite", "Doubao Seed 2.1 Lite",
+        1024*K, 256*K,
+        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT]
+    ),
+    ModelInfo(
+        "doubao-seed-2.1-pro", "Doubao Seed 2.1 Pro",
+        1024*K, 256*K,
+        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT]
+    ),
     # ================================== GLM ===================================
     ModelInfo(
         "glm-5.3-flash", "GLM 5.3 Flash",
@@ -57,9 +77,34 @@ MODEL_INFO_LIST = [
         [ML.TEXT], [ML.TEXT],
         [SL.LOW, SL.HIGH, SL.MAX], SL.MAX
     ),
+    # ================================ HunYuan =================================
+    ModelInfo(
+        "hy3", "HunYuan 3",
+        192*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.LOW, SL.HIGH], SL.HIGH
+    ),
+    ModelInfo(
+        "hy4-preview", "HunYuan 4 Preview",                                     # ! Deprecated
+        960*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.HIGH], SL.HIGH
+    ),
+    ModelInfo(
+        "hy4std", "HunYuan 4 Standard",
+        960*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.HIGH], SL.HIGH
+    ),
+    ModelInfo(
+        "hy4free", "HunYuan 4 Free",
+        960*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.HIGH], SL.HIGH
+    ),
     # ================================== Kimi ==================================
     ModelInfo(
-        "kimi-k2.7-code", "Kimi K2.7 Code",                                     # ! Remove from sale
+        "kimi-k2.7-code", "Kimi K2.7 Code",                                     # ! Deprecated
         256*K, 32*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT]
     ),
@@ -74,18 +119,6 @@ MODEL_INFO_LIST = [
         1024*K, 128*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
-    ),
-    # ================================ MiniMax =================================
-    ModelInfo(
-        "minimax-m3", "MiniMax M3",
-        1024*K, 128*K,
-        [ML.TEXT, ML.IMAGE], [ML.TEXT]
-    ),
-    ModelInfo(
-        "minimax-m3.1-flash", "MiniMax M3.1 Flash",
-        1024*K, 128*K,
-        [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.HIGH
     ),
     # ================================== Mimo ==================================
     ModelInfo(
@@ -103,48 +136,69 @@ MODEL_INFO_LIST = [
         1024*K, 128*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT]
     ),
-    # ================================= Doubao =================================
+    # ================================ MiniMax =================================
     ModelInfo(
-        "doubao-seed-2.0-mini", "Doubao Seed 2.0 Mini",
-        256*K, 128*K,
-        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT]
+        "minimax-m3", "MiniMax M3",
+        1024*K, 128*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT]
     ),
     ModelInfo(
-        "doubao-seed-2.1-lite", "Doubao Seed 2.1 Lite",
-        1024*K, 256*K,
-        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT]
-    ),
-    ModelInfo(
-        "doubao-seed-2.1-pro", "Doubao Seed 2.1 Pro",
-        1024*K, 256*K,
-        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT]
-    ),
-    # ================================ HunYuan =================================
-    ModelInfo(
-        "hy3", "HunYuan 3",
-        192*K, 64*K,
+        "minimax-m3.1-flash", "MiniMax M3.1 Flash",
+        1024*K, 128*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.LOW, SL.HIGH], SL.HIGH
+        [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.HIGH
+    ),
+    # ================================== Step ==================================
+    ModelInfo(
+        "step-5-preview", "Step 5 Preview",
+        1000*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.LOW, SL.MEDIUM, SL.HIGH], SL.HIGH
+    ),
+
+    # ============================= ============= ==============================
+    #                               United States
+    # ============================= ============= ==============================
+
+    # ================================= Claude =================================
+    ModelInfo(
+        "claude-sonnet-5-5", "Claude Sonnet 5.5",
+        1000*K, 128*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
     ),
     ModelInfo(
-        "hy4-preview", "HunYuan 4 Preview",                                     # ! Remove from sale
-        960*K, 64*K,
+        "claude-haiku-5-5", "Claude Haiku 5.5",
+        1000*K, 128*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.HIGH], SL.HIGH
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH], SL.MEDIUM
     ),
+    # ================================= Gemini =================================
     ModelInfo(
-        "hy4std", "HunYuan 4 Standard",
-        960*K, 64*K,
+        "gemini-3.8-flash", "Gemini 3.8 Flash",
+        1024*K, 64*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.HIGH], SL.HIGH
-    ),
-    ModelInfo(
-        "hy4free", "HunYuan 4 Free",
-        960*K, 64*K,
-        [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.HIGH], SL.HIGH
+        [SL.LOW, SL.MEDIUM, SL.HIGH], SL.MEDIUM,
     ),
     # ================================== GPT ===================================
+    ModelInfo(
+        "gpt-5.6-sol", "GPT-5.6 Sol",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
+        "gpt-5.6-terra", "GPT-5.6 Terra",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
+        "gpt-5.6-luna", "GPT-5.6 Luna",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
     ModelInfo(
         "gpt-6-astra", "GPT-6 Astra",
         1050000, 128000,
@@ -152,7 +206,37 @@ MODEL_INFO_LIST = [
         [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX]
     ),
     ModelInfo(
+        "gpt-6-sol", "GPT-6 Sol",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
+        "gpt-6-luna", "GPT-6 Luna",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
         "gpt-6.1-sol", "GPT-6.1 Sol",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
+        "gpt-6.1-terra", "GPT-6.1 Terra",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
+        "gpt-6.2-astra", "GPT-6.2 Astra",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
+        "gpt-6.2-sol", "GPT-6.2 Sol",
         1050000, 128000,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
@@ -176,14 +260,25 @@ MODEL_INFO_LIST = [
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH], SL.HIGH
     ),
-    # ================================== Step ==================================
+
+    # ================================ ======= =================================
+    #                                  Special
+    # ================================ ======= =================================
+
+    # ================================== Free ==================================
     ModelInfo(
-        "step-5-preview", "Step 5 Preview",
-        1000*K, 64*K,
-        [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.LOW, SL.MEDIUM, SL.HIGH], SL.HIGH
+        "flint:free", "Flint v1.0 (Free)",                                      # ? Recursive Flint v1.0
+        256*K, 230*K,
+        [ML.TEXT], [ML.TEXT],
+        [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH], SL.MEDIUM
     ),
-    # ! ============================== Anonymous ===============================
+    ModelInfo(
+        "glyph-cluster:free", "Glyph Cluster (Free)",                           # ? Vercel stealth/glyph-cluster
+        256*K, 64*K,
+        [ML.TEXT], [ML.TEXT],
+        [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH], SL.MEDIUM
+    ),
+    # =============================== Anonymous ================================
     ModelInfo(
         "space-bunny", "Space-Bunny",                                           # ? MiniMax M3.1 Flash
         1000*K, 128*K,
@@ -192,4 +287,4 @@ MODEL_INFO_LIST = [
     )
 ]
 
-MODELS_TABLE: dict[str, ModelInfo] = {model.id: model for model in MODEL_INFO_LIST}
+MODELS_TABLE: dict[str, ModelInfo] = {model.id: model for model in LLM_INFO_LIST}
