@@ -45,7 +45,7 @@ LLM_INFO_LIST = [
     ModelInfo(
         "deepseek-v4.1-flash-economy", "DeepSeek V4.1 Flash Economy",           # ? VolcEngine only
         1024*K, 384*K,
-        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT],
         [SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
     ),
     # ================================= Doubao =================================
@@ -72,14 +72,26 @@ LLM_INFO_LIST = [
         [SL.LOW, SL.HIGH, SL.MAX], SL.MAX
     ),
     ModelInfo(
+        "glm-5.3-flashx", "GLM 5.3 FlashX",
+        1024*K, 128*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.LOW, SL.HIGH, SL.MAX], SL.MAX
+    ),
+    ModelInfo(
         "glm-5.3", "GLM 5.3",
         1024*K, 128*K,
         [ML.TEXT], [ML.TEXT],
         [SL.LOW, SL.HIGH, SL.MAX], SL.MAX
     ),
+    ModelInfo(
+        "glm-5.4", "GLM 5.4",
+        1024*K, 128*K,
+        [ML.TEXT, ML.IMAGE, ML.VIDEO, ML.AUDIO], [ML.TEXT],
+        [SL.LOW, SL.HIGH, SL.MAX], SL.MAX
+    ),
     # ================================ HunYuan =================================
     ModelInfo(
-        "hy3", "HunYuan 3",
+        "hy3", "HunYuan 3",                                                     # ! Deprecated
         192*K, 64*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.LOW, SL.HIGH], SL.HIGH
@@ -102,6 +114,18 @@ LLM_INFO_LIST = [
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.HIGH], SL.HIGH
     ),
+    ModelInfo(
+        "hy4flash", "HunYuan 4 Flash",
+        960*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.HIGH], SL.HIGH
+    ),
+    ModelInfo(
+        "hy4flash-free", "HunYuan 4 Flash Free",
+        960*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.HIGH], SL.HIGH
+    ),
     # ================================== Kimi ==================================
     ModelInfo(
         "kimi-k2.7-code", "Kimi K2.7 Code",                                     # ! Deprecated
@@ -109,16 +133,28 @@ LLM_INFO_LIST = [
         [ML.TEXT, ML.IMAGE], [ML.TEXT]
     ),
     ModelInfo(
+        "kimi-k2.8-preview", "Kimi K2.8 Preview",                               # ! Deprecated
+        1024*K, 128*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
+    ),
+    ModelInfo(
         "kimi-k3", "Kimi K3",
         1024*K, 128*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.LOW, SL.HIGH, SL.MAX], SL.MAX
+        [SL.NONE, SL.LOW, SL.HIGH, SL.MAX], SL.MAX
     ),
     ModelInfo(
-        "kimi-k2.8-preview", "Kimi K2.8 Preview",
+        "kimi-k3.1-pro", "Kimi K3.1 Pro",
         1024*K, 128*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
-        [SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
+        [SL.NONE, SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
+    ),
+    ModelInfo(
+        "kimi-k3.1-pro-highspeed", "Kimi K3.1 Pro HighSpeed",
+        1024*K, 128*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.HIGH, SL.MAX], SL.HIGH
     ),
     # ================================== Mimo ==================================
     ModelInfo(
@@ -148,9 +184,27 @@ LLM_INFO_LIST = [
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.HIGH
     ),
+    ModelInfo(
+        "minimax-m4", "MiniMax M4",
+        1024*K, 128*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.HIGH
+    ),
+    ModelInfo(
+        "minimax-m4-highspeed", "MiniMax M4 HighSpeed",
+        1024*K, 128*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.HIGH
+    ),
     # ================================== Step ==================================
     ModelInfo(
         "step-5-preview", "Step 5 Preview",
+        1000*K, 64*K,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.LOW, SL.MEDIUM, SL.HIGH], SL.HIGH
+    ),
+    ModelInfo(
+        "step-5", "Step 5",
         1000*K, 64*K,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.LOW, SL.MEDIUM, SL.HIGH], SL.HIGH
@@ -237,6 +291,12 @@ LLM_INFO_LIST = [
     ),
     ModelInfo(
         "gpt-6.2-sol", "GPT-6.2 Sol",
+        1050000, 128000,
+        [ML.TEXT, ML.IMAGE], [ML.TEXT],
+        [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
+    ),
+    ModelInfo(
+        "gpt-6.3-astra", "GPT-6.3 Astra",
         1050000, 128000,
         [ML.TEXT, ML.IMAGE], [ML.TEXT],
         [SL.NONE, SL.LOW, SL.MEDIUM, SL.HIGH, SL.XHIGH, SL.MAX], SL.MEDIUM
